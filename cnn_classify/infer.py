@@ -13,7 +13,7 @@ import torch
 
 from model import MyNet, ResNet18
 from dataset import get_dataloader
-from utils import write_csv
+from cnn_utils import write_csv
 
 def main():
 
@@ -21,7 +21,7 @@ def main():
     parser.add_argument('--test_datadir',
                         help='test dataset directory',
                         type=str,
-                        default='../hw2_data/p2_data/val/')
+                        default='../hw2_data/p2_data/unlabel/')
     parser.add_argument('--model_type',
                         help='mynet or resnet18',
                         type=str,
@@ -30,6 +30,8 @@ def main():
                         help='output csv file path',
                         type=str,
                         default='./output/pred.csv')
+    parser.add_argument('--checkpoint', type=str, default=None, 
+			help='path to the trained model file')
     args = parser.parse_args()
 
     model_type = args.model_type
@@ -45,14 +47,16 @@ def main():
     ##### NOTE: Put your best trained models to checkpoint/ #####
     if model_type == 'mynet':
         model = MyNet()
-        model.load_state_dict(torch.load('./checkpoint/mynet_best.pth', 
-                                         map_location=torch.device('cpu')))
+        #model.load_state_dict(torch.load('./checkpoint/mynet_best.pth', 
+         #                                map_location=torch.device('cpu')))
     elif model_type == 'resnet18':
         model = ResNet18()
-        model.load_state_dict(torch.load('./checkpoint/resnet18_best.pth', 
-                                         map_location=torch.device('cpu')))
+        #model.load_state_dict(torch.load('./checkpoint/resnet18_best.pth', 
+         #                                map_location=torch.device('cpu')))
     else:
         raise NameError('Unknown model type')
+    ckpt = args.checkpoint or f'./checkpoint/{model_type}_best.pth'
+    model.load_state_dict(torch.load(ckpt, map_location=torch.device('cpu')))
     model.to(device)
 
     ##### DATALOADER #####
