@@ -18,7 +18,7 @@ from datetime import datetime
 import config as cfg
 from model import MyNet, ResNet18
 from dataset import get_dataloader
-from utils import set_seed, write_config_log, write_result_log
+from cnn_utils import set_seed, write_config_log, write_result_log
 
 
 def plot_learning_curve(

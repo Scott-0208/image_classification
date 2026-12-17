@@ -13,9 +13,9 @@ import matplotlib.pyplot as plt
 from glob import glob
 from sklearn.metrics import confusion_matrix
 
-from utils import get_tiny_images
-from utils import build_vocabulary, get_bags_of_sifts
-from utils import nearest_neighbor_classify
+from bow_utils import get_tiny_images
+from bow_utils import build_vocabulary, get_bags_of_sifts
+from bow_utils import nearest_neighbor_classify
 
 CAT = ['Kitchen', 'Store', 'Bedroom', 'LivingRoom', 'Office',
        'Industrial', 'Suburb', 'InsideCity', 'TallBuilding', 'Street',
